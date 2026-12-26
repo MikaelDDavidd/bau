@@ -1,0 +1,2 @@
+<key>NSPhotoLibraryUsageDescription</key><string>O Baú lê suas fotos e vídeos para guardar uma cópia no Home PC. Só apaga do Mac quando você mandar, na tela de limpeza.</string>
+<key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
