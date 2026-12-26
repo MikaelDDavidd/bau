@@ -21,7 +21,7 @@ struct SettingsView: View {
         Form {
             Section("O que guardar") {
                 Toggle("App Fotos", isOn: $usesPhotos)
-                Toggle("Incluir capturas de tela", isOn: $includesScreenshots).disabled(!usesPhotos)
+                Toggle("Incluir capturas de tela", isOn: $includesScreenshots)
                 ForEach(folders, id: \.self, content: row)
                 Button("Adicionar pasta…", action: addFolders).buttonStyle(.glass)
             }

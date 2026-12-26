@@ -36,6 +36,11 @@ public enum FolderSource {
         return Item(url: url, key: key, info: info, modified: modified)
     }
 
+    /// O macOS marca o arquivo quando a captura é feita, então o nome e a pasta não importam.
+    public static func isScreenshot(_ url: URL) -> Bool {
+        getxattr(url.path, "com.apple.metadata:kMDItemIsScreenCapture", nil, 0, 0, 0) > 0
+    }
+
     public static func isMedia(_ url: URL) -> Bool {
         let kind = url.pathExtension.lowercased()
         return photos.contains(kind) || videos.contains(kind)

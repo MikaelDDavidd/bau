@@ -55,4 +55,8 @@ private func scratch() throws -> URL {
     #expect(FolderSource.items(in: folder).isEmpty) // acabou de ser gravado: espera assentar
     #expect(FolderSource.item(at: folder.appending(path: "ok.JPG")) != nil)
     #expect(FolderSource.item(at: folder.appending(path: "nota.txt")) == nil)
+    let shot = folder.appending(path: "ok.JPG")
+    #expect(!FolderSource.isScreenshot(shot))
+    #expect(setxattr(shot.path, "com.apple.metadata:kMDItemIsScreenCapture", "1", 1, 0, 0) == 0)
+    #expect(FolderSource.isScreenshot(shot))
 }

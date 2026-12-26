@@ -32,7 +32,9 @@ struct Worklist: Sendable {
         }
         var seen = Set(files.map(\.key))
         for folder in scope.folders {
-            files += FolderSource.items(in: URL(filePath: folder)).filter { seen.insert($0.key).inserted }
+            files += FolderSource.items(in: URL(filePath: folder)).filter {
+                (scope.includesScreenshots || !FolderSource.isScreenshot($0.url)) && seen.insert($0.key).inserted
+            }
         }
         let missing = Set(await ledger.missing(from: files.map(\.key)))
         var jobs = files.filter { missing.contains($0.key) }.map(Job.file)
