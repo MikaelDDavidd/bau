@@ -62,6 +62,7 @@ final class Engine {
         let new = try await GalleryClient(base: Place.gallery).createKey(email: email, password: password, device: device)
         guard KeyStore.save(new) else { throw BauError.server(0) }
         start()
+        await panelOpened()
     }
 
     func logout() {
