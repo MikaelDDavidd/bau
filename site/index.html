@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baú: backup das fotos do Mac no seu Immich</title>
+<meta name="description" content="App gratuito e de código aberto para o macOS 26 que fica na barra de menu e copia as fotos e os vídeos do Mac para um servidor Immich seu.">
+<link rel="canonical" href="https://bau.mikaeldavid.dev/">
+<meta name="theme-color" content="#f6ece2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a120d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Baú">
+<meta property="og:description" content="As fotos e os vídeos do Mac copiados para o seu Immich.">
+<meta property="og:url" content="https://bau.mikaeldavid.dev/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://bau.mikaeldavid.dev/img/og-thumb.png">
+<meta property="og:image:width" content="200"><meta property="og:image:height" content="200">
+<meta property="og:image:alt" content="Ícone do Baú">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://bau.mikaeldavid.dev/img/og-thumb.png">
+<link rel="stylesheet" href="base.css?v=1">
+<link rel="stylesheet" href="site.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Baú","operatingSystem":"macOS 26","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"image":"https://bau.mikaeldavid.dev/img/og-thumb.png","downloadUrl":"https://github.com/MikaelDDavidd/barra-mac/releases/latest/download/Bau.dmg","author":{"@type":"Person","name":"Mikael David","url":"https://mikaeldavid.dev"}}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#inicio"><img src="img/bau.webp" alt="" width="28" height="28">Baú</a>
+  <nav><a href="#envio">Como envia</a><a href="#limpar">Limpar o Mac</a><a href="https://github.com/MikaelDDavidd/barra-mac">Código</a></nav>
+  <a class="btn small" href="#baixar">Baixar</a>
+</header>
+
+<main class="wrap">
+<section class="hero" id="inicio">
+  <div>
+    <h1 class="rise" style="--d:.1s">O Baú copia as fotos e os vídeos do Mac para o seu Immich</h1>
+    <div class="rise" style="--d:.25s">
+      <p class="lead">Ele fica na barra de menu, envia o que ainda não está no servidor e nunca apaga nada sozinho.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/MikaelDDavidd/barra-mac/releases/latest/download/Bau.dmg">Baixar Bau.dmg</a>
+        <a class="btn ghost" href="https://github.com/MikaelDDavidd/barra-mac">Ver o código</a>
+      </div>
+      <span class="req">Grátis. macOS 26 ou mais novo, Apple Silicon. Precisa de um servidor Immich 4.</span>
+    </div>
+  </div>
+
+  <div class="table rise" style="--d:.4s" id="table">
+    <div class="mini">
+      <span class="status" id="status">Arraste uma foto até o ícone</span>
+      <span class="target" id="target"><svg viewBox="0 0 24 24" aria-hidden="true" id="glyph"></svg></span>
+      <span>dom 15:42</span>
+    </div>
+    <div class="photos" id="photos"></div>
+    <img class="chest" id="chest" src="img/bau.webp" alt="" width="180" height="180">
+    <p class="total"><b id="total">0</b> no servidor</p>
+  </div>
+</section>
+
+<section class="block" id="envio">
+  <div class="reveal">
+    <h2>Só sobe o que o servidor ainda não tem</h2>
+    <p>Antes de enviar, o Baú tira a impressão digital do arquivo e pergunta ao servidor. Se ele já está lá, segue para o próximo.</p>
+    <ul class="facts">
+      <li>Lê o app Fotos e as pastas que forem escolhidas</li>
+      <li>A senha não é guardada: ela só cria uma chave que envia e lê o espaço livre</li>
+      <li>Dá para pausar, enviar só na tomada e pular capturas de tela</li>
+      <li>Fora da rede de casa e do Tailscale, só aceita endereço https</li>
+    </ul>
+  </div>
+  <div class="stage-box reveal queue"><ol id="queue"></ol></div>
+</section>
+
+<section class="block" id="limpar">
+  <div class="stage-box reveal clean">
+    <div class="window">
+      <label>O que limpar<select id="age"><option value="all">De qualquer data</option><option value="month" selected>Com mais de 30 dias</option><option value="year">Com mais de 1 ano</option></select></label>
+      <label>Manter as favoritas no Mac<input type="checkbox" id="fav" checked></label>
+      <small>Fotos editadas sempre ficam, porque só o original é enviado.</small>
+      <div class="result" id="result" aria-live="polite"></div>
+      <div class="end"><button type="button" class="gb" id="cancel" hidden>Cancelar</button><button type="button" class="gb red" id="go">Limpar…</button></div>
+    </div>
+  </div>
+  <div class="reveal">
+    <h2>Limpar do Mac é sempre um pedido seu</h2>
+    <p>Na hora da limpeza o servidor confirma item por item que guardou tudo. O que não for confirmado fica no Mac.</p>
+    <ul class="facts">
+      <li>Foto vai para Apagados Recentemente e fica lá por 30 dias</li>
+      <li>Arquivo de pasta vai para o Lixo, se ainda for igual ao que subiu</li>
+      <li>Com o iCloud Fotos ligado, a foto limpa também sai do iPhone</li>
+      <li>Edições do app Fotos e o álbum Oculto não são enviados</li>
+    </ul>
+  </div>
+</section>
+
+<section class="get" id="baixar">
+  <img src="img/bau.webp" alt="Ícone do Baú" width="96" height="96">
+  <div><h2>Baixar o Baú</h2><p>Assinado e notarizado pela Apple. Abra o arquivo, arraste para Aplicativos, abra e informe o endereço do seu Immich. O app está em português.</p></div>
+  <a class="btn" href="https://github.com/MikaelDDavidd/barra-mac/releases/latest/download/Bau.dmg">Bau.dmg, 1,9 MB</a>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="others">
+    <a href="https://pulso.mikaeldavid.dev"><img src="img/pulso.webp" alt="" width="32" height="32">Pulso, para CPU e memória</a>
+    <a href="https://gaveta.mikaeldavid.dev"><img src="img/gaveta.webp" alt="" width="32" height="32">Gaveta, para os ícones da barra</a>
+  </div>
+  <p>Feito por <a href="https://mikaeldavid.dev">Mikael David</a>. Código aberto, licença MIT. O Immich é um projeto independente.</p>
+  <p>Este site não usa cookies nem rastreador. O app envia arquivos apenas para o servidor que você informar.</p>
+</footer>
+
+<script src="site.js?v=1"></script>
+</body>
+</html>
