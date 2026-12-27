@@ -1,4 +1,3 @@
-import BarraKit
 import SwiftUI
 
 struct SettingsView: View {
