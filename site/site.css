@@ -3,21 +3,41 @@
 @media (prefers-color-scheme: dark) { :root { --bg: #1a120d; --ink: #f7ece3; --dim: #c3a791; --line: #ffffff17; } }
 
 .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; min-height: calc(100svh - 60px); padding-block: 36px 56px; }
-.table { position: relative; height: 540px; border-radius: 22px; background: var(--orange); color: #fff; overflow: hidden; touch-action: pan-y; }
-.mini { position: absolute; inset: 0 0 auto; height: 46px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #14161be6; font-size: 14px; font-variant-numeric: tabular-nums; }
-.status { margin-right: auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.target { width: 36px; height: 32px; display: grid; place-items: center; border-radius: 8px; transition: background .2s, transform .3s var(--spring); }
+.table { container: mesa / inline-size; position: relative; height: 580px; border-radius: 22px; background: var(--orange); color: #fff; overflow: hidden; touch-action: pan-y; }
+.wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mini { position: relative; z-index: 2; height: 46px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #14161be6; font-size: 14px; font-variant-numeric: tabular-nums; }
+.mini > span:last-child { flex: none; }
+.status { min-width: 0; margin-right: auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.target { flex: none; width: 36px; height: 32px; display: grid; place-items: center; border-radius: 8px; transition: background .2s, transform .3s var(--spring); }
 .target svg { width: 22px; height: 22px; }
 .target.over { background: #ffffff40; transform: scale(1.35); }
-.photos { position: absolute; inset: 46px 0 0; }
-.ph { position: absolute; width: 92px; padding: 6px 6px 20px; border-radius: 8px; background: #fff; cursor: grab; touch-action: none; box-shadow: 0 6px 16px #0004; transition: transform .45s var(--ios), left .45s var(--ios), top .45s var(--ios), opacity .3s; }
-.ph svg { width: 80px; height: 80px; border-radius: 4px; display: block; pointer-events: none; }
-.ph.drag { cursor: grabbing; transition: none; z-index: 4; }
+.panel { position: absolute; z-index: 1; right: 16px; top: 58px; width: 236px; padding: 14px; border-radius: 14px; background: #2e2e30f7; border: 1px solid #ffffff2b; box-shadow: 0 18px 40px #0005; font-size: 13px; display: grid; gap: 8px; color: #f2f2f4; }
+.panel h3 { font-size: 15px; font-variant-numeric: tabular-nums; }
+.panel > span { color: #a9a9ae; }
+.bar { height: 5px; border-radius: 3px; background: #ffffff1f; overflow: hidden; }
+.bar i { display: block; height: 100%; background: #0a84ff; transform-origin: left; transform: scaleX(0); }
+.panel .hr { height: 1px; background: #ffffff1f; }
+.panel ul { list-style: none; display: grid; gap: 7px; min-height: 100px; align-content: start; }
+.panel li { display: flex; align-items: center; gap: 9px; animation: in .45s var(--ios) both; }
+.panel li svg { width: 28px; height: 28px; border-radius: 6px; flex: none; }
+@keyframes in { from { opacity: 0; transform: translateY(-8px); } }
+/* O baú é desenhado em duas camadas, para as fotos entrarem atrás da frente dele. */
+.chest { position: absolute; z-index: 1; left: 36px; bottom: 36px; width: 300px; aspect-ratio: 320 / 260; pointer-events: none; transform-origin: 50% 100%; }
+.chest svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.chest.front { z-index: 3; }
+.chest.gulp { animation: gulp .4s var(--spring); }
+@keyframes gulp { 40% { transform: scale(1.06, .93); } }
+.lid { transform-origin: 160px 132px; transition: transform .4s var(--spring); }
+.lid .in { opacity: 0; transition: opacity .2s; }
+.table.open .lid { transform: translateY(-62px) scaleY(.8); }
+.table.open .lid .in { opacity: 1; }
+.photos { position: absolute; inset: 46px 0 0; z-index: 2; pointer-events: none; }
+.ph { position: absolute; width: 90px; padding: 6px 6px 20px; border-radius: 6px; background: #fff; cursor: grab; touch-action: none; pointer-events: auto; box-shadow: 0 8px 18px #0004; transition: transform .55s var(--ios), left .55s var(--ios), top .55s var(--ios), opacity .2s .4s; }
+.ph svg { width: 78px; height: 78px; display: block; pointer-events: none; }
+.ph.drag { cursor: grabbing; transition: none; }
 .ph.gone { opacity: 0; pointer-events: none; }
-.chest { position: absolute; left: 50%; bottom: 44px; margin-left: -90px; pointer-events: none; transition: transform .25s var(--spring); }
-.chest.gulp { transform: scale(1.12, .9); }
-.total { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-variant-numeric: tabular-nums; }
-.total b { font-size: 22px; }
+.total { position: absolute; z-index: 3; pointer-events: none; right: 20px; bottom: 24px; font-variant-numeric: tabular-nums; }
+.total b { font-size: 28px; }
 
 .queue { background: var(--wood); color: #f7ece3; display: grid; align-items: center; }
 .queue ol { list-style: none; }
@@ -43,8 +63,14 @@
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: 32px; min-height: 0; }
 }
-@media (max-width: 520px) {
-  .table { height: 500px; }
+/* Mesa estreita (celular ou notebook pequeno): sai o painel, o baú vai para o meio. */
+@container mesa (max-width: 540px) {
+  .panel { display: none; }
+  .chest { left: 50%; width: 250px; margin-left: -125px; bottom: 56px; }
+  .total { right: 0; left: 0; bottom: 18px; text-align: center; }
   .ph { width: 74px; }
   .ph svg { width: 62px; height: 62px; }
+}
+@media (max-width: 520px) {
+  .table { height: 500px; }
 }

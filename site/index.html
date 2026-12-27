@@ -20,8 +20,8 @@
 <meta property="og:image:alt" content="Ícone do Baú">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://bau.mikaeldavid.dev/img/og-thumb.png">
-<link rel="stylesheet" href="base.css?v=1">
-<link rel="stylesheet" href="site.css?v=1">
+<link rel="stylesheet" href="base.css?v=4">
+<link rel="stylesheet" href="site.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Baú","operatingSystem":"macOS 26","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"image":"https://bau.mikaeldavid.dev/img/og-thumb.png","downloadUrl":"https://github.com/MikaelDDavidd/barra-mac/releases/latest/download/Bau.dmg","author":{"@type":"Person","name":"Mikael David","url":"https://mikaeldavid.dev"}}
 </script>
@@ -49,14 +49,44 @@
   </div>
 
   <div class="table rise" style="--d:.4s" id="table">
+    <svg class="wall" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#a14f10" d="M0 300C130 220 260 340 390 270S540 190 600 230V600H0Z"/>
+      <path fill="#8b420d" d="M0 440C160 370 300 480 440 420S560 380 600 400V600H0Z"/>
+    </svg>
     <div class="mini">
-      <span class="status" id="status">Arraste uma foto até o ícone</span>
+      <span class="status" id="status">Arraste uma foto para o baú ou para o ícone</span>
       <span class="target" id="target"><svg viewBox="0 0 24 24" aria-hidden="true" id="glyph"></svg></span>
       <span>dom 15:42</span>
     </div>
+    <div class="panel" id="panel" aria-hidden="true">
+      <h3 id="title">Tudo guardado</h3>
+      <div class="bar"><i id="prog"></i></div>
+      <span>412 GB livres no servidor</span>
+      <div class="hr"></div>
+      <span>Últimas guardadas</span>
+      <ul id="recent"></ul>
+    </div>
+    <div class="chest" id="chest">
+      <svg class="back" viewBox="0 0 320 260" aria-hidden="true">
+        <rect x="26" y="96" width="268" height="60" rx="14" fill="#1f0d04"/>
+        <g class="lid">
+          <path class="out" d="M24 118C24 58 84 30 160 30s136 28 136 88v14H24Z" fill="#5c2b12"/>
+          <path class="in" d="M24 118C24 58 84 30 160 30s136 28 136 88v14H24Z" fill="#32150a"/>
+          <path d="M24 118C24 58 84 30 160 30s136 28 136 88" fill="none" stroke="#8d461e" stroke-width="10"/>
+        </g>
+      </svg>
+    </div>
     <div class="photos" id="photos"></div>
-    <img class="chest" id="chest" src="img/bau.webp" alt="" width="180" height="180">
-    <p class="total"><b id="total">0</b> no servidor</p>
+    <div class="chest front" id="front">
+      <svg viewBox="0 0 320 260" aria-hidden="true">
+        <rect x="22" y="128" width="276" height="120" rx="18" fill="#3d1c0c"/>
+        <rect x="22" y="128" width="276" height="28" rx="12" fill="#7a3b19"/>
+        <rect x="56" y="156" width="14" height="92" fill="#57280f"/><rect x="250" y="156" width="14" height="92" fill="#57280f"/>
+        <rect x="134" y="134" width="52" height="64" rx="12" fill="#f4e9dc"/>
+        <circle cx="160" cy="160" r="9" fill="#3d1c0c"/><rect x="156" y="160" width="8" height="22" rx="4" fill="#3d1c0c"/>
+      </svg>
+    </div>
+    <p class="total"><b id="total">1.284</b> no servidor</p>
   </div>
 </section>
 
@@ -112,6 +142,6 @@
   <p>Este site não usa cookies nem rastreador. O app envia arquivos apenas para o servidor que você informar.</p>
 </footer>
 
-<script src="site.js?v=1"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>
