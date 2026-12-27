@@ -1,6 +1,6 @@
 import Foundation
 
-/// O que pode sair do Mac porque já está no Home PC.
+/// O que pode sair do Mac porque já está no servidor.
 public struct CleanPlan: Sendable, Equatable {
     public struct Entry: Sendable, Equatable {
         public let key: String

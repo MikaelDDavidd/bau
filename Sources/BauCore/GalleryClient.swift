@@ -1,6 +1,6 @@
 import Foundation
 
-/// Conversa com o Immich do Home PC. Só pelo túnel deste Mac: nada sai para a internet.
+/// Conversa com o Immich no endereço que a pessoa informou (o padrão é o próprio Mac, para quem usa túnel).
 public struct GalleryClient: Sendable {
     /// Enviar e ver o espaço livre. Com esta chave ninguém vê, baixa ou apaga foto.
     static let permissions = ["asset.upload", "server.storage"]

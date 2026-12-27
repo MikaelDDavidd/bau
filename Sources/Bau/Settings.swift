@@ -1,8 +1,14 @@
+import BauCore
 import Foundation
 
 /// O que a pessoa escolheu. Nada pessoal além dos caminhos das pastas e do nome das últimas fotos.
 struct Settings {
     private let store = UserDefaults.standard
+
+    var server: String {
+        get { store.string(forKey: "galeria") ?? ServerAddress.standard }
+        nonmutating set { store.set(newValue, forKey: "galeria") }
+    }
 
     var usesPhotos: Bool {
         get { store.object(forKey: "fotos") as? Bool ?? true }

@@ -30,7 +30,7 @@ struct SettingsView: View {
                 Toggle("Abrir no login", isOn: $opensAtLogin)
             }
             Section {
-                LabeledContent("Galeria", value: engine.key == nil ? "Fora da conta" : "Conectada ao Home PC")
+                LabeledContent("Galeria", value: engine.key == nil ? "Fora da conta" : engine.settings.server)
                 if engine.refused > 0 {
                     LabeledContent("Formatos que a galeria não aceita", value: engine.refused.formatted())
                 }

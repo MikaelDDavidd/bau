@@ -8,7 +8,7 @@ struct StatusText {
     init(_ state: Engine.State, lastRun: Date? = nil) {
         (title, detail) = switch state {
         case .needsLogin: ("Entre na sua galeria", "")
-        case .ready: ("Pronto para começar", "Suas fotos e vídeos vão para o Home PC. Nada é apagado do Mac.")
+        case .ready: ("Pronto para começar", "Suas fotos e vídeos vão para o seu servidor. Nada é apagado do Mac.")
         case .scanning: ("Procurando fotos novas", "")
         case .sending(let progress): ("Guardando \(progress.done + 1) de \(progress.total)", "")
         case .saved: ("Tudo guardado", Self.last(lastRun))
@@ -24,7 +24,7 @@ struct StatusText {
 
     private static func problem(_ problem: Engine.Problem) -> (String, String) {
         switch problem {
-        case .offline: ("Home PC fora do ar", "Continuo de onde parei quando ele voltar.")
+        case .offline: ("Servidor fora do ar", "Continuo de onde parei quando ele voltar.")
         case .key: ("A galeria pediu para entrar de novo", "Saia da conta nos Ajustes e entre outra vez.")
         case .photosDenied: ("Sem acesso ao app Fotos", "Libere em Ajustes do Sistema, Privacidade, Fotos.")
         case .battery: ("Esperando a tomada", "O envio volta quando o Mac estiver carregando.")

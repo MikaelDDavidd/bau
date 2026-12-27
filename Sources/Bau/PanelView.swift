@@ -59,7 +59,7 @@ private struct StatusView: View {
             }
             if !text.detail.isEmpty { Text(text.detail).foregroundStyle(.secondary) }
             if let space = engine.freeSpace {
-                Text("\(space.formatted(.byteCount(style: .file))) livres no Home PC").foregroundStyle(.secondary)
+                Text("\(space.formatted(.byteCount(style: .file))) livres no servidor").foregroundStyle(.secondary)
             }
         }
         .font(.callout)

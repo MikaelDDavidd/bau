@@ -17,14 +17,14 @@ struct CleanView: View {
             Button("Limpar", role: .destructive) { model.clean() }
             Button("Cancelar", role: .cancel) {}
         } message: {
-            Text("O Home PC passa a ter a única cópia. Fotos ficam 30 dias em Apagados Recentemente; arquivos vão para o Lixo.")
+            Text("O servidor passa a ter a única cópia. Fotos ficam 30 dias em Apagados Recentemente; arquivos vão para o Lixo.")
         }
     }
 
     @ViewBuilder private var content: some View {
         switch model.phase {
         case .checking:
-            ProgressView("Conferindo no Home PC antes de limpar")
+            ProgressView("Conferindo no servidor antes de limpar")
         case .done(let plan, let skipped):
             ContentUnavailableView {
                 Label(plan.isEmpty ? "Nada foi limpo" : "\(items(plan.count)) fora do Mac", systemImage: "checkmark.circle")
@@ -48,7 +48,7 @@ struct CleanView: View {
             } footer: {
                 Text("Fotos editadas sempre ficam, porque só o original é enviado.")
             }
-            Section("Já guardado no Home PC") {
+            Section("Já guardado no servidor") {
                 if model.phase == .loading {
                     ProgressView().controlSize(.small)
                 } else if model.groups.isEmpty {

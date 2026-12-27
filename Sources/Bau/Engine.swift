@@ -27,7 +27,7 @@ final class Engine {
     @ObservationIgnored var onChange: (() -> Void)?
 
     let settings = Settings()
-    let ledger = Ledger(file: Place.ledger)
+    private(set) var ledger: Ledger
     @ObservationIgnored private(set) var key: String?
     @ObservationIgnored private var run: Task<Void, Never>?
     @ObservationIgnored private var wakeUp: Task<Void, Never>?
@@ -36,13 +36,16 @@ final class Engine {
     @ObservationIgnored private var watchers: [AnyObject] = []
     @ObservationIgnored private var power: PowerMonitor?
 
-    var client: GalleryClient? { key.map { GalleryClient(key: $0, base: Place.gallery) } }
+    var client: GalleryClient? { key.map { GalleryClient(key: $0, base: Place.gallery(settings.server)) } }
     private var isAllowed: Bool { settings.hasStarted && !settings.isPaused }
     private var needsPower: Bool {
         !PowerMonitor.isOnPower && (settings.onlyOnPower || ProcessInfo.processInfo.isLowPowerModeEnabled)
     }
 
-    init() { recent = settings.recent }
+    init() {
+        recent = settings.recent
+        ledger = Ledger(file: Place.ledger(settings.server))
+    }
 
     // MARK: vida do app
 
@@ -57,10 +60,14 @@ final class Engine {
         sync(after: 5)
     }
 
-    func login(email: String, password: String) async throws {
+    /// O endereço só muda aqui, fora da conta: a chave de uma galeria nunca é mandada para outra.
+    func login(server: String, email: String, password: String) async throws {
+        guard ServerAddress.parse(server) != nil else { throw BauError.wrongAddress }
         let device = Host.current().localizedName ?? "Mac"
-        let new = try await GalleryClient(base: Place.gallery).createKey(email: email, password: password, device: device)
+        let new = try await GalleryClient(base: Place.gallery(server)).createKey(email: email, password: password, device: device)
         guard KeyStore.save(new) else { throw BauError.server(0) }
+        settings.server = server.trimmingCharacters(in: .whitespacesAndNewlines)
+        ledger = Ledger(file: Place.ledger(server))
         start()
         await panelOpened()
     }

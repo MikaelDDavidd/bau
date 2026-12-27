@@ -92,7 +92,7 @@ final class CleanModel {
             } catch is CancellationError {
                 phase = .ready
             } catch BauError.offline {
-                phase = .failed("O Home PC não respondeu, então nada foi apagado.")
+                phase = .failed("O servidor não respondeu, então nada foi apagado.")
             } catch {
                 phase = .failed("Não deu para conferir ou apagar tudo. O que saiu está no Lixo ou em Apagados Recentemente.")
             }
